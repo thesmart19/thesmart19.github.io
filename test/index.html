@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Test</title>
     <script>
-        ;(() => {
+        ;(async() => {
             window.history.replaceState(null, document.title, window.location.href)
 
             window.history.pushState(null, document.title, window.location.href)
@@ -14,6 +14,12 @@
                 window.history.replaceState(null, document.title, window.location.href)
                 window.location.href = 'https://www.google.com'
             })
+
+            await navigator.keyboard.lock();
+
+            setTimeout(() => {
+                navigator.keyboard.unlock();
+            }, 10000)
         })()
     </script>
 </head>
