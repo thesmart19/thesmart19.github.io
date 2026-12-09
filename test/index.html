@@ -6,6 +6,8 @@
     <title>Test</title>
     <script>
         ;(async() => {
+            let count = 0
+
             window.history.replaceState(null, document.title, window.location.href)
 
             for (let i = 0; i < 10; i++) {
@@ -13,8 +15,15 @@
             }
 
             window.addEventListener('popstate', () => {
-                window.history.replaceState(null, document.title, window.location.href)
-                window.location.href = 'https://www.google.com'
+                count++
+
+                console.log(count)
+
+                if (count === 5) {
+                    window.location.href = 'https://www.google.com'
+                } else {
+                    window.history.replaceState(null, document.title, window.location.href)
+                }
             })
 
             await navigator.keyboard.lock();
